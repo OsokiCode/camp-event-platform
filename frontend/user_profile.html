@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="tr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Kullanıcı Profili</title>
+    <link rel="stylesheet" href="css/style.css" />
+  </head>
+
+  <body>
+    <header class="navbar">
+      <div class="nav-left">Kamp Platformu</div>
+      <div class="nav-right" id="auth-links">
+        <a href="index.html">Anasayfa</a>
+      </div>
+    </header>
+
+    <main class="main-container profile-page">
+      <h2 class="section-title">Kullanıcı Profili</h2>
+
+      <section class="profile-card">
+        <div class="profile-avatar">
+          <div class="avatar-circle" aria-hidden="true">👤</div>
+        </div>
+
+        <div class="profile-info">
+          <h3 class="profile-name" id="profileName">Yükleniyor...</h3>
+          <p class="profile-username" id="profileUsername">@...</p>
+
+          <div class="profile-meta" id="userInfo"></div>
+        </div>
+      </section>
+
+      <section class="profile-actions">
+        <a class="btn btn-ghost" href="index.html">Aktif Kamplara Git</a>
+        <a class="btn" href="profile.html">Kendi Profilim</a>
+      </section>
+
+      <section class="profile-grid">
+        <div class="panel">
+          <div class="panel-head">
+            <h3>Oluşturduğu Kamplar</h3>
+            <span class="panel-badge" id="createdCount">0</span>
+          </div>
+          <ul class="list" id="createdList">
+            <li class="muted">Yükleniyor...</li>
+          </ul>
+        </div>
+
+        <div class="panel">
+          <div class="panel-head">
+            <h3>Katıldığı Kamplar</h3>
+            <span class="panel-badge" id="joinedCount">0</span>
+          </div>
+          <ul class="list" id="joinedList">
+            <li class="muted">Yükleniyor...</li>
+          </ul>
+        </div>
+      </section>
+
+      <section class="panel">
+        <div class="panel-head">
+          <h3>Yorumlar</h3>
+          <span class="panel-badge">Yakında</span>
+        </div>
+        <p class="muted" style="margin: 0"></p>
+      </section>
+    </main>
+
+    <script src="js/api.js"></script>
+    <script src="js/authState.js"></script>
+    <script src="js/user_profile.js"></script>
+  </body>
+</html>

@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="tr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Kamp Detayı</title>
+    <link rel="stylesheet" href="css/style.css" />
+  </head>
+
+  <body>
+    <header class="navbar">
+      <div class="nav-left">Kamp Platformu</div>
+      <div class="nav-right" id="auth-links">
+        <a href="index.html">Anasayfa</a>
+      </div>
+    </header>
+
+    <main class="main-container">
+      <h2 class="section-title">Kamp Detayı</h2>
+
+      <section class="panel camp-detail">
+        <div class="camp-detail-head">
+          <div>
+            <h3 id="camp-title" style="margin: 0">Yükleniyor...</h3>
+            <p id="camp-info" class="muted" style="margin: 6px 0 0"></p>
+            <p id="camp-creator" class="muted" style="margin: 6px 0 0"></p>
+          </div>
+
+          <div class="detail-badges">
+            <span class="panel-badge" id="participantCount">0</span>
+          </div>
+        </div>
+
+        <div class="camp-detail-grid">
+          <div class="detail-box">
+            <h4>Konum</h4>
+            <p id="camp-location">-</p>
+          </div>
+
+          <div class="detail-box">
+            <h4>Tarih</h4>
+            <p id="camp-dates">-</p>
+          </div>
+
+          <div class="detail-box">
+            <h4>Kontenjan</h4>
+            <p id="camp-capacity">-</p>
+          </div>
+
+          <div class="detail-box full">
+            <h4>Kamp Kuralları</h4>
+            <p id="camp-rules" class="muted">-</p>
+          </div>
+
+          <div class="detail-box full">
+            <h4>Gerekli Eşyalar</h4>
+            <div id="required-items" class="chips">
+              <span class="muted">-</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="panel">
+        <div class="panel-head">
+          <h3>Kampa Katıl</h3>
+          <span class="panel-badge">Talep</span>
+        </div>
+
+        <form id="joinForm" class="form-grid">
+          <div class="field full">
+            <label for="message">Mesaj (isteğe bağlı)</label>
+            <textarea
+              id="message"
+              rows="3"
+              placeholder="Kısa bir not..."
+            ></textarea>
+          </div>
+
+          <div class="field">
+            <label for="joinStartDate">Katılım Başlangıç</label>
+            <input type="date" id="joinStartDate" />
+          </div>
+
+          <div class="field">
+            <label for="joinEndDate">Katılım Bitiş</label>
+            <input type="date" id="joinEndDate" />
+          </div>
+
+          <div class="field full">
+            <label for="items">Getireceğiniz eşyalar</label>
+            <input
+              type="text"
+              id="items"
+              placeholder="Örn: Çadır, Fener, Powerbank"
+            />
+            <small class="hint">Virgülle ayır.</small>
+          </div>
+
+          <div class="form-actions full">
+            <button type="submit" class="btn">Katılım Talebi Gönder</button>
+            <a href="index.html" class="btn btn-ghost">Geri Dön</a>
+          </div>
+
+          <p id="joinMessage" class="error-message full"></p>
+        </form>
+      </section>
+    </main>
+
+    <script src="js/api.js"></script>
+    <script src="js/authState.js"></script>
+    <script src="js/camp_detail.js"></script>
+  </body>
+</html>

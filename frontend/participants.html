@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="tr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Katılımcılar</title>
+    <link rel="stylesheet" href="css/style.css" />
+  </head>
+
+  <body>
+    <header class="navbar">
+      <div class="nav-left">Kamp Platformu</div>
+
+      <div class="nav-right" id="auth-links">
+        <a href="index.html">Anasayfa</a>
+        <a href="my_created.html">Oluşturduğum Kamplar</a>
+      </div>
+    </header>
+
+    <main class="main-container">
+      <div class="page-head">
+        <h2 class="section-title">Katılımcılar</h2>
+        <div class="page-actions">
+          <a class="btn btn-ghost" href="my_created.html">← Geri</a>
+        </div>
+      </div>
+
+      <div id="participant-list">
+        <p>Katılımcılar yükleniyor...</p>
+      </div>
+    </main>
+
+    <script src="js/api.js"></script>
+    <script src="js/authState.js"></script>
+    <script src="js/participants.js"></script>
+  </body>
+</html>

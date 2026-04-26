@@ -1,0 +1,904 @@
+/* =========================
+   GENEL
+   ========================= */
+
+body {
+  font-family: "Muli", sans-serif;
+  margin: 0;
+  padding: 0;
+  color: #222;
+  background: #778873; /* ana zemin */
+}
+
+/* Linkler (genel) */
+a {
+  text-decoration: none;
+}
+
+/* =========================
+   NAVBAR
+   ========================= */
+
+.navbar {
+  width: 100%;
+  padding: 15px 40px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+
+  background: #778873;
+  border-bottom: 2px solid #d2dcb6;
+  box-sizing: border-box;
+}
+
+.nav-left,
+.navbar h2 {
+  font-size: 22px;
+  font-weight: bold;
+  color: #d2dcb6;
+  margin: 0;
+}
+
+.nav-right,
+#auth-links {
+  display: flex;
+  align-items: center;
+}
+
+.nav-right a,
+#auth-links a {
+  margin-left: 18px;
+  color: #d2dcb6;
+  font-size: 15px;
+  transition: 0.2s;
+}
+
+.nav-right a:hover,
+#auth-links a:hover {
+  color: #ffffff;
+}
+
+/* =========================
+   LOGIN / REGISTER
+   ========================= */
+
+.login-wrapper {
+  min-height: calc(100vh - 70px); /* navbar yüksekliği düşünülerek */
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  background-color: #778873;
+}
+
+.login-card {
+  background-color: #d2dcb6;
+  padding: 20px 40px;
+  border-radius: 10px;
+  color: #222;
+  max-width: 400px;
+  width: 100%;
+  box-sizing: border-box;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.25);
+}
+
+.login-card h3 {
+  text-align: center;
+  margin-bottom: 30px;
+  color: #445047;
+}
+
+/* Wave form alanı */
+.form-control {
+  position: relative;
+  margin: 20px 0 32px;
+  width: 100%;
+}
+
+.form-control input {
+  background-color: transparent;
+  border: 0;
+  border-bottom: 2px solid #778873;
+  display: block;
+  width: 100%;
+  padding: 12px 0;
+  font-size: 16px;
+  color: #222;
+}
+
+.form-control input:focus,
+.form-control input:valid {
+  outline: 0;
+  border-bottom-color: #445047;
+}
+
+.form-control label {
+  position: absolute;
+  top: 12px;
+  left: 0;
+  color: #555;
+}
+
+/* Harf harf animasyon */
+.form-control label span {
+  display: inline-block;
+  font-size: 16px;
+  min-width: 0;
+  transition: 0.3s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+}
+
+/* Focus/valid olunca yukarı kayma */
+.form-control input:focus + label span,
+.form-control input:valid + label span {
+  color: #778873;
+  transform: translateY(-24px);
+}
+
+/* Alt metin ve error */
+.text {
+  margin-top: 20px;
+  font-size: 14px;
+  color: #333;
+}
+
+.text a {
+  color: #778873;
+}
+
+.text a:hover {
+  text-decoration: underline;
+}
+
+.error-message {
+  margin-top: 10px;
+  color: #c0392b;
+  font-size: 14px;
+}
+
+/* =========================
+   GENEL BUTON STİLİ
+   ========================= */
+
+.btn {
+  cursor: pointer;
+  display: inline-block;
+  background: #778873;
+  color: #d2dcb6;
+  padding: 10px 16px;
+  font-family: inherit;
+  font-size: 15px;
+  border: 0;
+  border-radius: 6px;
+  transition: background 0.2s ease, transform 0.1s ease;
+  text-align: center;
+}
+
+.btn:focus {
+  outline: 0;
+}
+
+.btn:active {
+  transform: scale(0.98);
+}
+
+.btn:hover {
+  background: #5f6d63;
+}
+
+/* login/register'daki tam genişlik buton */
+.login-card .btn {
+  width: 100%;
+}
+
+/* =========================
+   ANA SAYFA / KAMP LİSTESİ
+   ========================= */
+
+.main-container {
+  margin: 30px auto 40px;
+  width: 90%;
+  max-width: 1100px;
+  background: #d2dcb6;
+  padding: 25px 30px 30px;
+  border-radius: 12px;
+  box-sizing: border-box;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.25);
+}
+
+.section-title {
+  text-align: center;
+  margin-bottom: 20px;
+  font-size: 24px;
+  letter-spacing: 0.5px;
+  color: #445047;
+}
+
+/* KAMP KART GRID – kutu kutu, yana doğru çok uzamasın */
+.camp-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+  gap: 24px;
+}
+
+/* KAMP KART */
+.camp-card {
+  background: #f6f8ed; /* D2DCB6'dan biraz açık ton */
+  padding: 16px 18px 14px;
+  border-radius: 10px;
+  border: 1px solid #d2dcb6;
+  box-sizing: border-box;
+
+  transition: 0.2s ease;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.18);
+}
+
+.camp-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 6px 14px rgba(0, 0, 0, 0.25);
+}
+
+.camp-card h3,
+.camp-card h4 {
+  margin: 0 0 8px;
+  font-size: 18px;
+  color: #445047;
+}
+
+.camp-card p {
+  margin: 4px 0;
+  font-size: 14px;
+  color: #333;
+}
+
+.camp-card .desc {
+  margin-bottom: 8px;
+  font-size: 13px;
+  color: #555;
+}
+
+/* Kart içi buton alanı – kutunun İÇİNDE */
+.camp-card .card-actions {
+  margin-top: 12px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+/* Kart içindeki butonlar biraz daha küçük */
+.camp-card .btn {
+  padding: 7px 12px;
+  font-size: 13px;
+}
+
+/* İkincil tipte (ghost) butonlar */
+.camp-card .btn-ghost {
+  background: transparent;
+  color: #445047;
+  border: 1px solid #778873;
+}
+
+.camp-card .btn-ghost:hover {
+  background: #d2dcb6;
+}
+
+/* =========================
+   JOIN REQUEST / TALEP KARTLARI
+   ========================= */
+
+.request-card {
+  border: 1px solid #d2dcb6;
+  padding: 14px;
+  margin: 10px 0;
+  border-radius: 8px;
+  background: #f6f8ed;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.12);
+}
+
+.request-card p {
+  margin: 4px 0;
+  font-size: 14px;
+  color: #333;
+}
+
+/* Talep butonları */
+.req-btn {
+  padding: 7px 12px;
+  border: none;
+  cursor: pointer;
+  border-radius: 6px;
+  margin-right: 8px;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.req-btn.accept {
+  background-color: #778873;
+  color: #d2dcb6;
+}
+
+.req-btn.reject {
+  background-color: #c0504d;
+  color: #fff;
+}
+
+.req-btn.accept:hover {
+  background-color: #5f6d63;
+}
+
+.req-btn.reject:hover {
+  background-color: #a63f3c;
+}
+/* =========================
+   HERO CAMP CARD (GÖRSELLİ)
+   ========================= */
+
+.camp-card-hero {
+  position: relative;
+  height: 220px;
+  width: 100%;
+  max-width: 520px;
+  border-radius: 14px;
+  background-size: cover;
+  background-position: center;
+  overflow: hidden;
+  box-shadow: 0 8px 22px rgba(0, 0, 0, 0.35);
+  transition: transform 0.3s ease;
+}
+
+.camp-card-hero:hover {
+  transform: translateY(-6px);
+}
+
+.camp-overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to top, rgba(0, 0, 0, 0.75), rgba(0, 0, 0, 0.15));
+  display: flex;
+  align-items: flex-end;
+  padding: 16px;
+}
+
+/* Tarih badge (sağ alt köşe) */
+.camp-date {
+  position: absolute;
+  right: 14px;
+  bottom: 14px;
+  background: rgba(0, 0, 0, 0.6);
+  color: #fff;
+  border-radius: 10px;
+  text-align: center;
+  padding: 6px 10px;
+}
+
+.camp-date span {
+  display: block;
+  font-size: 20px;
+  font-weight: bold;
+}
+
+.camp-date small {
+  font-size: 12px;
+  opacity: 0.9;
+}
+
+/* Alt bilgi */
+.camp-info {
+  color: #fff;
+}
+
+.camp-info h3 {
+  margin: 0;
+  font-size: 20px;
+  font-weight: 700;
+}
+
+.camp-info p {
+  margin: 4px 0;
+  font-size: 14px;
+  opacity: 0.9;
+}
+
+.camp-info span {
+  font-size: 13px;
+  opacity: 0.85;
+}
+
+/* Aksiyonlar */
+.camp-actions {
+  margin-top: 10px;
+  display: flex;
+  gap: 10px;
+}
+
+.camp-actions a {
+  padding: 6px 12px;
+  border-radius: 6px;
+  background: #d2dcb6;
+  color: #222;
+  font-size: 13px;
+  font-weight: 600;
+  transition: 0.2s;
+}
+
+.camp-actions a:hover {
+  background: #ffffff;
+}
+
+.camp-actions a.ghost {
+  background: transparent;
+  border: 1px solid #fff;
+  color: #fff;
+}
+
+.camp-actions a.ghost:hover {
+  background: rgba(255, 255, 255, 0.2);
+}
+
+.divider {
+  border: 0;
+  border-top: 1px solid #778873;
+  margin: 26px 0;
+  opacity: 0.35;
+}
+
+.muted {
+  color: #445047;
+}
+/* =========================
+   PROFILE
+   ========================= */
+
+.profile-page {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+/* üst kart */
+.profile-card {
+  display: grid;
+  grid-template-columns: 160px 1fr;
+  gap: 18px;
+  padding: 18px;
+  border-radius: 12px;
+  background: #f6f8ed;
+  border: 1px solid #d2dcb6;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.12);
+}
+
+.profile-avatar {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+}
+
+.avatar-circle {
+  width: 96px;
+  height: 96px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  font-size: 40px;
+  background: #d2dcb6;
+  border: 2px solid #778873;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+}
+
+.profile-info {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.profile-name {
+  margin: 0;
+  font-size: 22px;
+  color: #445047;
+}
+
+.profile-username {
+  margin: 0;
+  color: #5f6d63;
+  font-size: 14px;
+}
+
+/* info kutuları */
+.profile-meta {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+  margin-top: 8px;
+}
+
+.profile-meta p {
+  margin: 0;
+  padding: 10px 12px;
+  border-radius: 10px;
+  background: #ffffff;
+  border: 1px solid #d2dcb6;
+  color: #333;
+  font-size: 14px;
+}
+
+/* buton boyutu küçük */
+.btn-sm {
+  padding: 7px 10px;
+  font-size: 13px;
+}
+
+/* hızlı aksiyon alanı */
+.profile-actions {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+/* alt grid */
+.profile-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+}
+
+/* panel */
+.panel {
+  background: #f6f8ed;
+  border: 1px solid #d2dcb6;
+  border-radius: 12px;
+  padding: 16px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.12);
+}
+
+.panel-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 10px;
+}
+
+.panel-head h3 {
+  margin: 0;
+  font-size: 16px;
+  color: #445047;
+}
+
+.panel-badge {
+  min-width: 28px;
+  height: 28px;
+  border-radius: 999px;
+  display: grid;
+  place-items: center;
+  padding: 0 10px;
+  background: #778873;
+  color: #d2dcb6;
+  font-weight: 700;
+  font-size: 13px;
+}
+
+/* listeler */
+.list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: grid;
+  gap: 10px;
+}
+
+.list li {
+  padding: 10px 12px;
+  border-radius: 10px;
+  background: #ffffff;
+  border: 1px solid #d2dcb6;
+  font-size: 14px;
+  color: #333;
+}
+
+/* responsive */
+@media (max-width: 860px) {
+  .profile-card {
+    grid-template-columns: 1fr;
+  }
+
+  .profile-meta {
+    grid-template-columns: 1fr;
+  }
+
+  .profile-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* =========================
+   FORM (CREATE CAMP)
+   ========================= */
+
+.form-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 14px;
+}
+
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.field.full {
+  grid-column: 1 / -1;
+}
+
+.field label {
+  font-size: 14px;
+  font-weight: 700;
+  color: #445047;
+}
+
+.field input,
+.field textarea {
+  border: 1px solid #d2dcb6;
+  background: #ffffff;
+  border-radius: 10px;
+  padding: 10px 12px;
+  font-size: 14px;
+  outline: none;
+}
+
+.field input:focus,
+.field textarea:focus {
+  border-color: #778873;
+  box-shadow: 0 0 0 3px rgba(119, 136, 115, 0.18);
+}
+
+.hint {
+  font-size: 12px;
+  color: #5f6d63;
+}
+
+.form-actions {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-top: 6px;
+}
+
+@media (max-width: 860px) {
+  .form-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* =========================
+   CAMP DETAIL
+   ========================= */
+
+.muted {
+  color: #5f6d63;
+}
+
+.camp-detail-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 14px;
+}
+
+.detail-badges .panel-badge {
+  background: #778873;
+  color: #d2dcb6;
+}
+
+.camp-detail-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+
+.detail-box {
+  background: #ffffff;
+  border: 1px solid #d2dcb6;
+  border-radius: 12px;
+  padding: 12px;
+}
+
+.detail-box.full {
+  grid-column: 1 / -1;
+}
+
+.detail-box h4 {
+  margin: 0 0 6px;
+  font-size: 14px;
+  color: #445047;
+}
+
+.detail-box p {
+  margin: 0;
+  font-size: 14px;
+  color: #333;
+}
+
+.chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.chip {
+  display: inline-block;
+  padding: 7px 10px;
+  border-radius: 999px;
+  background: #d2dcb6;
+  border: 1px solid #778873;
+  color: #445047;
+  font-size: 13px;
+  font-weight: 700;
+}
+
+@media (max-width: 860px) {
+  .camp-detail-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* =========================
+   STATUS BADGE KATILDIĞIM
+   ========================= */
+
+.card-top {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.status-badge {
+  padding: 6px 10px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 800;
+  border: 1px solid #778873;
+  background: #d2dcb6;
+  color: #445047;
+  white-space: nowrap;
+}
+
+.status-badge.pending {
+  background: #d2dcb6;
+}
+
+.status-badge.approved {
+  background: #778873;
+  color: #d2dcb6;
+}
+
+.status-badge.rejected {
+  background: #c0504d;
+  border-color: #c0504d;
+  color: #fff;
+}
+
+.status-badge.canceled {
+  background: #5f6d63;
+  border-color: #5f6d63;
+  color: #fff;
+}
+.btn-danger {
+  background: #c0504d;
+  color: #fff;
+  border: none;
+}
+
+.btn-danger:hover {
+  background: #a63f3c;
+}
+/* =========================
+   TALEPLER
+   ========================= */
+/* requests page header */
+.page-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 10px;
+}
+
+.page-actions {
+  display: flex;
+  gap: 8px;
+}
+
+.muted {
+  color: #555;
+  font-size: 14px;
+}
+
+/* status badges */
+.status-badge {
+  display: inline-block;
+  margin-left: 8px;
+  padding: 3px 10px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.status-badge.pending {
+  background: #d2dcb6;
+  color: #445047;
+  border: 1px solid #778873;
+}
+
+.status-badge.approved {
+  background: #778873;
+  color: #d2dcb6;
+}
+
+.status-badge.rejected {
+  background: #c0504d;
+  color: #fff;
+}
+
+.status-badge.canceled {
+  background: #555;
+  color: #fff;
+}
+
+.req-actions {
+  margin-top: 10px;
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+/* Participants cards */
+.participant-card {
+  border: 1px solid #d2dcb6;
+  padding: 14px;
+  margin: 10px 0;
+  border-radius: 10px;
+  background: #f6f8ed;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.12);
+}
+
+.participant-card p {
+  margin: 6px 0;
+  font-size: 14px;
+  color: #333;
+}
+
+/*profil*/
+.list-item {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.mini-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+}
+.mini-title {
+  font-weight: 700;
+}
+.meta-row {
+  margin-top: 6px;
+}
+.user-line {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin: 0 0 10px 0;
+}
+
+.user-link {
+  text-decoration: none;
+}
+
+.user-link:hover {
+  text-decoration: underline;
+}

@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="tr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Kamp Oluştur</title>
+    <link rel="stylesheet" href="css/style.css" />
+  </head>
+
+  <body>
+    <header class="navbar">
+      <div class="nav-left">Kamp Platformu</div>
+      <div class="nav-right" id="auth-links">
+        <a href="index.html">Anasayfa</a>
+      </div>
+    </header>
+
+    <main class="main-container">
+      <h2 class="section-title">Kamp Oluştur</h2>
+
+      <section class="panel">
+        <form id="campForm" class="form-grid">
+          <div class="field">
+            <label for="title">Kamp Başlığı</label>
+            <input type="text" id="title" required />
+          </div>
+
+          <div class="field full">
+            <label for="description">Açıklama</label>
+            <textarea id="description" rows="4" required></textarea>
+          </div>
+
+          <div class="field">
+            <label for="location">Konum</label>
+            <input type="text" id="location" required />
+          </div>
+
+          <div class="field">
+            <label for="capacity">Kontenjan</label>
+            <input type="number" id="capacity" min="1" placeholder="Örn: 12" />
+          </div>
+
+          <div class="field">
+            <label for="startDate">Başlangıç Tarihi</label>
+            <input type="date" id="startDate" required />
+          </div>
+
+          <div class="field">
+            <label for="endDate">Bitiş Tarihi</label>
+            <input type="date" id="endDate" required />
+          </div>
+
+          <div class="field full">
+            <label for="rules">Kamp Kuralları</label>
+            <textarea
+              id="rules"
+              rows="4"
+              placeholder="Örn: Ateş alanı dışında ateş yakmak yasaktır..."
+            ></textarea>
+          </div>
+
+          <div class="field full">
+            <label for="requiredItems">Gerekli Eşyalar</label>
+            <input
+              type="text"
+              id="requiredItems"
+              placeholder="Örn: Çadır, Uyku tulumu, Fener, Powerbank"
+            />
+            <small class="hint"
+              >Virgülle ayır. (Sonra detay sayfasında eksik/eşya mantığına
+              bağlarız)</small
+            >
+          </div>
+
+          <div class="form-actions full">
+            <button type="submit" class="btn">Kamp Oluştur</button>
+            <a href="index.html" class="btn btn-ghost">Vazgeç</a>
+          </div>
+
+          <p id="message" class="error-message full"></p>
+        </form>
+      </section>
+    </main>
+
+    <script src="js/api.js"></script>
+    <script src="js/authState.js"></script>
+    <script src="js/create_camp.js"></script>
+  </body>
+</html>

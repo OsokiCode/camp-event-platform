@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="tr">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Kamp Platformu</title>
+    <link rel="stylesheet" href="css/style.css" />
+  </head>
+
+  <body>
+    <header class="navbar">
+      <div class="nav-left">Kamp Platformu</div>
+
+      <div class="nav-right" id="auth-links">
+        <a href="login.html">Giriş Yap</a>
+        <a href="register.html">Kayıt Ol</a>
+        <a href="create_camp.html">Kamp Oluştur</a>
+        <a href="profile.html">Profil</a>
+      </div>
+    </header>
+
+    <div class="main-container">
+      <h2 class="section-title">Aktif Kamplar</h2>
+      <div id="camp-list" class="camp-grid">
+        <p>Kamplar yükleniyor...</p>
+      </div>
+
+      <hr class="divider" />
+
+      <h2 class="section-title">Kamplarım</h2>
+      <div id="my-camp-list" class="camp-grid">
+        <p class="muted">Giriş yapınca kampların burada görünecek.</p>
+      </div>
+    </div>
+
+    <script src="js/api.js"></script>
+    <script src="js/camp.js"></script>
+    <script src="js/authState.js"></script>
+  </body>
+</html>
